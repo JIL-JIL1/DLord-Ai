@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity Pulse — Even / Odd Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<div id="loading" class="loading hidden">
+  <div class="loader-ring"></div>
+  <p>ACQUIRING FEED…</p>
+</div>
+
+<div class="wrap">
+
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <div>
+        <h1>PARITY <span class="slash">//</span> PULSE</h1>
+        <p class="tagline">Read the even. Read the odd. Read it live.</p>
+      </div>
+    </div>
+    <div class="status-chip">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">OFFLINE</span>
+    </div>
+  </header>
+
+  <p class="disclaimer">Statistical decision aid only — not a guarantee of the next digit. Validate with backtesting before using real money.</p>
+
+  <section class="console panel">
+    <div class="console-row">
+      <div class="field">
+        <label for="symbol">MARKET</label>
+        <select id="symbol">
+          <option value="R_10">Volatility 10</option>
+          <option value="R_25">Volatility 25</option>
+          <option value="R_50" selected>Volatility 50</option>
+          <option value="R_75">Volatility 75</option>
+          <option value="R_100">Volatility 100</option>
+          <option value="1HZ10V">Volatility 10 (1s)</option>
+          <option value="1HZ25V">Volatility 25 (1s)</option>
+          <option value="1HZ50V">Volatility 50 (1s)</option>
+          <option value="1HZ75V">Volatility 75 (1s)</option>
+          <option value="1HZ100V">Volatility 100 (1s)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="payout">PAYOUT R</label>
+        <input type="number" id="payout" value="0.95" step="0.01">
+      </div>
+      <button id="startBtn" class="btn-primary">
+        <span class="btn-icon">▶</span> ENGAGE
+      </button>
+    </div>
+  </section>
+
+  <section class="panel pulse-panel">
+    <canvas id="pulseCanvas" width="1000" height="220"></canvas>
+    <div class="pulse-readout">
+      <div class="readout even">
+        <span class="readout-label">EVEN</span>
+        <span class="readout-value" id="evenBig">--%</span>
+        <span class="readout-sub">weighted</span>
+      </div>
+      <div class="pulse-divider">
+        <span id="pulseVs">VS</span>
+      </div>
+      <div class="readout odd">
+        <span class="readout-label">ODD</span>
+        <span class="readout-value" id="oddBig">--%</span>
+        <span class="readout-sub">weighted</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Digit Stream</h2>
+    <div id="stream" class="stream-row"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Top Candidates</h2>
+    <p class="section-hint">Digits with unusual frequency across the 200 / 50 / 20-tick windows.</p>
+    <div id="candidates" class="candidates-row"></div>
+  </section>
+
+  <section class="panel verdict-panel">
+    <h2 class="section-title">Verdict</h2>
+    <div id="verdict" class="verdict">
+      <span id="verdictLabel" class="verdict-label">STANDBY</span>
+      <span id="verdictDirection" class="verdict-direction">—</span>
+    </div>
+    <p id="edgeInfo" class="edge-info">Waiting for data…</p>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Session Log</h2>
+    <div id="log" class="terminal">No resolved signals yet this session.<span class="cursor">▌</span></div>
+  </section>
+
+  <section class="panel">
+    <div class="scan-header">
+      <h2 class="section-title">Market Scanner</h2>
+      <button id="scanBtn" class="btn-secondary">
+        <span id="scanRadar" class="radar"></span> SCAN ALL MARKETS
+      </button>
+    </div>
+    <div id="scanResults" class="scan-results">
+      <p class="section-hint">Run a scan to check every market against the same live model.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Parity Pulse runs the same windowed-probability model across every market. No historical pattern in a designed-random digit sequence is guaranteed to repeat.
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
